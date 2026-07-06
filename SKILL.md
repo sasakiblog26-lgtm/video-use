@@ -69,6 +69,13 @@ First-time install lives in `install.md` (clone, deps, ffmpeg, skill registratio
 
 Helpers (`helpers/transcribe.py`, `helpers/render.py`, etc.) live alongside this SKILL.md. Resolve their paths relative to the directory containing this file — the skill is typically symlinked at `~/.claude/skills/video-use/` or `~/.codex/skills/video-use/`.
 
+### Windows note (this machine — litwill fork)
+
+- Repo canonical path: `C:\Users\User\litwill-video-use` (junction-linked from `~/.claude/skills/video-use`).
+- Invoke helpers with the repo venv, always in UTF-8 mode (cp932 console chokes on em-dashes):
+  `PYTHONUTF8=1 C:/Users/User/litwill-video-use/.venv/Scripts/python.exe helpers/<name>.py ...`
+- ffmpeg/ffprobe (8.1.2, winget) and yt-dlp are already on PATH.
+
 ## Helpers
 
 - **`transcribe.py <video>`** — single-file Scribe call. `--num-speakers N` optional. Cached.
